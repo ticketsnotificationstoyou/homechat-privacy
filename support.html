@@ -188,14 +188,12 @@
         <div data-lang="ru">
             <h2>⚠️ Важно!</h2>
             <div class="version-line">Версия приложения 3.0</div>
-            <p>В соответствии с изменениями усиления архитектуры безопасности версия 3.0 не поддерживает версии 2.2! Они несовместимы. Обновите приложение!</p>
-            <p>Версии приложений 2.2 сами по себе пока поддерживаются. С 01 ноября 2026 года поддержка версий 2.2 и ниже прекратится, и сервер перейдёт на поддержку исключительно версий 3.0 и выше.</p>
+            <p>Версия 3.0 использует обновлённый протокол безопасности и несовместима с клиентами 2.2. Для общения с обновлёнными контактами установите актуальную версию HomeChat на обоих устройствах.</p>
         </div>
         <div data-lang="en">
             <h2>⚠️ Important!</h2>
             <div class="version-line">App version 3.0</div>
-            <p>Due to security architecture enhancements, version 3.0 does not support version 2.2! They are incompatible. Please update the app!</p>
-            <p>Version 2.2 apps are still supported for now. Starting November 1, 2026, support for version 2.2 and below will end, and the server will support only version 3.0 and above.</p>
+            <p>Version 3.0 uses an updated security protocol and is incompatible with clients running 2.2. Both contacts should install a current HomeChat version to communicate.</p>
         </div>
     </div>
 
@@ -228,22 +226,45 @@
     <div class="card">
         <div data-lang="ru">
             <h2>Групповые чаты</h2>
-            <p>Создавайте защищённые групповые чаты из доверенных контактов, которых вы ранее уже добавили себе для общения. Никто не может добавить вас без вашего согласия — приглашения принимаются вручную и приходят только от ваших контактов. Тот, кто создаёт группу, является её Администратором, управляет составом группы и рассылает приглашения. Удаление группы и выход из неё осуществляются в одно касание.</p>
+            <p>Создавайте защищённые групповые чаты (до 60 участников) из доверенных контактов, которых вы ранее уже добавили себе для общения. Никто не может добавить вас без вашего согласия — приглашения принимаются вручную и приходят только от ваших контактов. Тот, кто создаёт группу, является её Администратором, управляет составом группы и рассылает приглашения. Удаление группы и выход из неё осуществляются в одно касание.</p>
         </div>
         <div data-lang="en">
             <h2>Group Chats</h2>
-            <p>Create secure group chats from trusted contacts you have already added for communication. No one can add you without your consent — invitations are accepted manually and come only from your contacts. The person who creates a group becomes its Administrator, manages group membership, and sends invitations. Deleting a group and leaving it are done with a single tap.</p>
+            <p>Create secure group chats (up to 60 participants) from trusted contacts you have already added for communication. No one can add you without your consent — invitations are accepted manually and come only from your contacts. The person who creates a group becomes its Administrator, manages group membership, and sends invitations. Deleting a group and leaving it are done with a single tap.</p>
         </div>
     </div>
 
     <div class="card">
         <div data-lang="ru">
             <h2>Новые языки</h2>
-            <p>HomeChat теперь доступен на 14 дополнительных языках: английский, немецкий, французский, испанский, итальянский, португальский (Бразилия), японский, корейский, китайский (упрощённый), хинди, турецкий, индонезийский, персидский.</p>
+            <p>HomeChat поддерживает 16 вариантов локализации: русский, английский, немецкий, французский, испанский, итальянский, португальский (включая Бразилию), японский, корейский, китайский (включая упрощённый), хинди, турецкий, индонезийский и персидский.</p>
         </div>
         <div data-lang="en">
             <h2>New Languages</h2>
-            <p>HomeChat is now available in 14 additional languages: English, German, French, Spanish, Italian, Portuguese (Brazil), Japanese, Korean, Chinese (Simplified), Hindi, Turkish, Indonesian, Persian.</p>
+            <p>HomeChat supports 16 localization variants: Russian, English, German, French, Spanish, Italian, Portuguese (including Brazil), Japanese, Korean, Chinese (including Simplified), Hindi, Turkish, Indonesian, and Persian.</p>
+        </div>
+    </div>
+
+    <div class="card" id="pq-p4-guide">
+        <div data-lang="ru">
+            <h2>Новая защита PQ v4 и P4 — как включить</h2>
+            <p><strong>1. Постквантовая защита (PQ v4).</strong> Обновите HomeChat у обоих участников. Откройте «Настройки» → «Постквантовая защита», включите переключатель и подтвердите действие. Совместимые личные сессии используют X25519 + ML-KEM-1024. Проверяйте значок и состояние защиты конкретного чата: включённый переключатель сам по себе не подтверждает переход сессии.
+
+<strong>2. Усиленная защита P4.</strong> Сначала взаимно добавьте друг друга в контакты по ID или контактному QR-коду. Откройте личный чат → информацию о контакте → «Сверить отпечатки и включить P4». При личной встрече оба участника показывают друг другу экран с HCVERIFY2 QR и сканируют QR собеседника. Подтвердите совпадение отпечатка и отдельно согласитесь на включение P4 на обоих устройствах.
+
+<strong>3. Проверьте результат.</strong> Обменяйтесь сообщениями. «Ожидаем подтверждения» не означает активную P4; ориентируйтесь на статус «Усиленная защита P4» без ошибки. При несовпадении ключей прекратите обмен и повторно проверьте личности.
+
+<strong>Важно:</strong> не отправляйте HCVERIFY2 QR или его скриншот через чат — он содержит материал для согласования секрета. После обязательного включения P4 автоматический откат к обычному шифрованию запрещён. Перенос аккаунта на другой телефон не предусмотрен: на новом устройстве создаётся новый аккаунт с новой проверкой контакта.</p>
+        </div>
+        <div data-lang="en">
+            <h2>New PQ v4 and P4 protection — setup</h2>
+            <p><strong>1. Post-quantum protection (PQ v4).</strong> Update HomeChat on both devices. Open Settings → Post-Quantum Protection, enable the switch, and confirm. Compatible one-to-one sessions use X25519 + ML-KEM-1024. Check the protection indicator for the particular chat: enabling a switch alone does not prove that the session has upgraded.
+
+<strong>2. Enhanced P4 protection.</strong> First, add each other as contacts using account IDs or contact QR codes. Open a one-to-one chat → Contact Info → “Verify fingerprints and enable P4”. Meet in person: each participant displays their HCVERIFY2 QR code and scans the other's QR code. Confirm the matching identity fingerprint, then separately approve P4 on both devices.
+
+<strong>3. Confirm the result.</strong> Exchange messages. “Waiting for confirmation” does not mean P4 is active; look for the active enhanced P4 status without errors. If keys do not match, stop and verify identities again.
+
+<strong>Important:</strong> do not send an HCVERIFY2 QR code or screenshot through chat — it contains material used to derive the shared secret. Once P4 is mandatory, automatic fallback to ordinary encryption is blocked. Accounts cannot be transferred to another phone: a replacement device requires a new account and fresh contact verification.</p>
         </div>
     </div>
 
