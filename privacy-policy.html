@@ -127,24 +127,24 @@
     <div class="card">
         <div data-lang="ru">
             <h2>Модель безопасности</h2>
-            <p>HomeChat построен на принципе «недоверенного сервера»: даже при полной компрометации сервера содержимое сообщений, звонков, файлов и т. д. остаётся недоступным.</p>
+            <p>HomeChat использует модель «недоверенного сервера»: личные сообщения и передаваемые файлы шифруются на устройствах. При этом сервер обрабатывает технические метаданные; ключи аватаров имеют отдельную модель защиты, описанную ниже.</p>
         </div>
         <div data-lang="en">
             <h2>Security Model</h2>
-            <p>HomeChat is built on the "untrusted server" principle: even if the server is fully compromised, the content of messages, calls, files, and more remains inaccessible.</p>
+            <p>HomeChat follows an “untrusted server” design: private messages and transferred files are encrypted on participants’ devices. The server still processes technical metadata; avatar keys have a separate security model, described below.</p>
         </div>
     </div>
 
     <div class="card">
         <div data-lang="ru">
             <h2>Что мы собираем</h2>
-            <p>Ничего, что раскрывает вашу личность. HomeChat требует только имя пользователя на ваш выбор. Номер телефона, email, дата рождения и любые другие персональные данные не запрашиваются и не собираются.
+            <p>HomeChat не требует настоящего имени, номера телефона, email или даты рождения. Имя пользователя выбираете вы. Сервер обрабатывает необходимые для работы сервиса технические данные, включая сведения о соединении.
 
 Для работы сервиса на сервере хранится минимум технических данных: имя пользователя и ID, публичные ключи шифрования, список ID ваших контактов (чтобы сообщения и аватар доставлялись только им), время последней активности, push-токены, а на Android — хэш идентификатора устройства (чтобы при переустановке удалить старый аккаунт). Содержимое переписки к этим данным не относится и серверу недоступно.</p>
         </div>
         <div data-lang="en">
             <h2>What We Collect</h2>
-            <p>Nothing that reveals who you are. HomeChat only requires a username of your choosing. Phone number, email, date of birth, and any other personal data are neither requested nor collected.
+            <p>HomeChat does not require your real name, phone number, email address, or date of birth. You choose a username. The server processes the technical data needed to operate the service, including connection information.
 
 To operate the service, the server keeps a minimum of technical data: your username and ID, public encryption keys, the list of your contacts' IDs (so that messages and your avatar reach only them), last activity time, push tokens, and on Android a hash of the device identifier (to remove the old account after a reinstall). None of this includes message content, which the server cannot access.</p>
         </div>
@@ -465,6 +465,25 @@ The server sees only encrypted data and connection metadata. Message content is 
         </div>
     </div>
 
+    <div class="card" id="pq-p4">
+        <div data-lang="ru">
+            <h2>Дополнительная защита: PQ v4 и P4</h2>
+            <p><strong>PQ v4:</strong> для поддерживаемых личных сессий HomeChat использует гибридное согласование ключей X25519 + ML-KEM-1024 поверх механизма Double Ratchet. Постквантовую защиту можно включить в настройках; её наличие в конкретном чате следует определять по состоянию сессии, а не только по переключателю.
+
+<strong>P4:</strong> отдельный 256-битный секрет для пары аккаунтов формируется на устройствах после взаимной проверки HCVERIFY2 QR-кодов и явного подтверждения обоими участниками. Пока P4 ожидает подтверждения, она не считается активной. После установки обязательной P4 автоматический переход к обычной защите запрещён; потеря устройства означает создание нового аккаунта и новую проверку контакта.
+
+Порядок включения описан на <a href="support.html">странице поддержки</a>. Независимый криптографический аудит PQ/P4 пока не проводился.</p>
+        </div>
+        <div data-lang="en">
+            <h2>Additional protection: PQ v4 and P4</h2>
+            <p><strong>PQ v4:</strong> for compatible one-to-one sessions, HomeChat uses X25519 + ML-KEM-1024 hybrid key establishment alongside Double Ratchet. Post-quantum protection can be enabled in Settings; check the actual session status rather than relying solely on the toggle.
+
+<strong>P4:</strong> a separate 256-bit secret bound to the two accounts is derived on-device after reciprocal HCVERIFY2 QR verification and explicit approval by both participants. Pending P4 must not be described as active. Once P4 becomes mandatory, automatic fallback to ordinary protection is blocked; loss of a device requires a new account and fresh contact verification.
+
+See the <a href="support.html">support page</a> for setup instructions. PQ/P4 have not yet undergone an independent cryptographic audit.</p>
+        </div>
+    </div>
+
     <div class="card">
         <div data-lang="ru">
             <h2>Контакт</h2>
@@ -480,8 +499,8 @@ The server sees only encrypted data and connection metadata. Message content is 
 
     <div class="card">
         <div data-lang="ru">
-            <h2>Аудит безопасности</h2>
-            <p>Аудит безопасности, обновлён в октябре 2026 г. Все пункты проверены по исходному коду приложений и сервера.
+            <h2>Внутренняя проверка безопасности</h2>
+            <p>Внутренний чеклист безопасности обновлён в октябре 2026 г. Это проверка разработчика, а не независимый криптографический аудит.
 
 <strong>iOS:</strong> 68 пунктов выполнено, 7 исправлено, 5 информационных, <strong>0 открытых</strong>.
 <strong>Android:</strong> 43 пункта выполнено, 3 исправлено, 5 информационных, <strong>0 открытых</strong>.</p>
@@ -490,8 +509,8 @@ The server sees only encrypted data and connection metadata. Message content is 
             </div>
         </div>
         <div data-lang="en">
-            <h2>Security Audit</h2>
-            <p>Security audit, updated October 2026. All items were verified against the source code of the apps and the server.
+            <h2>Internal Security Review</h2>
+            <p>The internal security checklist was updated in October 2026. This is a developer-led review, not an independent cryptographic audit.
 
 <strong>iOS:</strong> 68 items passed, 7 fixed, 5 informational, <strong>0 open</strong>.
 <strong>Android:</strong> 43 items passed, 3 fixed, 5 informational, <strong>0 open</strong>.</p>
@@ -503,8 +522,8 @@ The server sees only encrypted data and connection metadata. Message content is 
 
     <footer>
         <p>
-            <span data-lang="ru">Дата вступления в силу: 29 марта 2026 г. · Обновлено: 25 октября 2026 г.</span>
-            <span data-lang="en">Effective date: March 29, 2026 · Updated: October 25, 2026</span>
+            <span data-lang="ru">Дата вступления в силу: 29 марта 2026 г. · Обновлено: 5 декабря 2026 г.</span>
+            <span data-lang="en">Effective date: March 29, 2026 · Updated: December 5, 2026</span>
         </p>
     </footer>
 
