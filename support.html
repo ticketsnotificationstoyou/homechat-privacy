@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -179,21 +180,21 @@
             <span data-lang="en">Support</span>
         </p>
         <div class="version-badge">
-            <span data-lang="ru">Версия приложения 3.0</span>
-            <span data-lang="en">App version 3.0</span>
+            <span data-lang="ru">Версия приложения 4.0</span>
+            <span data-lang="en">App version 4.0</span>
         </div>
     </header>
 
     <div class="critical-card">
         <div data-lang="ru">
             <h2>⚠️ Важно!</h2>
-            <div class="version-line">Версия приложения 3.0</div>
-            <p>Версия 3.0 использует обновлённый протокол безопасности и несовместима с клиентами 2.2. Для общения с обновлёнными контактами установите актуальную версию HomeChat на обоих устройствах.</p>
+            <div class="version-line">Версия приложения 4.0</div>
+            <p>Обновите HomeChat до версии 4.0, чтобы пользоваться новыми возможностями защиты и улучшениями безопасности. Для постквантовой защиты PQ v4 и усиленной защиты P4 оба собеседника должны использовать совместимые обновлённые версии приложения.</p>
         </div>
         <div data-lang="en">
             <h2>⚠️ Important!</h2>
-            <div class="version-line">App version 3.0</div>
-            <p>Version 3.0 uses an updated security protocol and is incompatible with clients running 2.2. Both contacts should install a current HomeChat version to communicate.</p>
+            <div class="version-line">App version 4.0</div>
+            <p>Update HomeChat to version 4.0 to use the new security features and improvements. For post-quantum PQ v4 and enhanced P4 protection, both participants must use compatible updated versions of the app.</p>
         </div>
     </div>
 
@@ -245,29 +246,6 @@
         </div>
     </div>
 
-    <div class="card" id="pq-p4-guide">
-        <div data-lang="ru">
-            <h2>Новая защита PQ v4 и P4 — как включить</h2>
-            <p><strong>1. Постквантовая защита (PQ v4).</strong> Обновите HomeChat у обоих участников. Откройте «Настройки» → «Постквантовая защита», включите переключатель и подтвердите действие. Совместимые личные сессии используют X25519 + ML-KEM-1024. Проверяйте значок и состояние защиты конкретного чата: включённый переключатель сам по себе не подтверждает переход сессии.
-
-<strong>2. Усиленная защита P4.</strong> Сначала взаимно добавьте друг друга в контакты по ID или контактному QR-коду. Откройте личный чат → информацию о контакте → «Сверить отпечатки и включить P4». При личной встрече оба участника показывают друг другу экран с HCVERIFY2 QR и сканируют QR собеседника. Подтвердите совпадение отпечатка и отдельно согласитесь на включение P4 на обоих устройствах.
-
-<strong>3. Проверьте результат.</strong> Обменяйтесь сообщениями. «Ожидаем подтверждения» не означает активную P4; ориентируйтесь на статус «Усиленная защита P4» без ошибки. При несовпадении ключей прекратите обмен и повторно проверьте личности.
-
-<strong>Важно:</strong> не отправляйте HCVERIFY2 QR или его скриншот через чат — он содержит материал для согласования секрета. После обязательного включения P4 автоматический откат к обычному шифрованию запрещён. Перенос аккаунта на другой телефон не предусмотрен: на новом устройстве создаётся новый аккаунт с новой проверкой контакта.</p>
-        </div>
-        <div data-lang="en">
-            <h2>New PQ v4 and P4 protection — setup</h2>
-            <p><strong>1. Post-quantum protection (PQ v4).</strong> Update HomeChat on both devices. Open Settings → Post-Quantum Protection, enable the switch, and confirm. Compatible one-to-one sessions use X25519 + ML-KEM-1024. Check the protection indicator for the particular chat: enabling a switch alone does not prove that the session has upgraded.
-
-<strong>2. Enhanced P4 protection.</strong> First, add each other as contacts using account IDs or contact QR codes. Open a one-to-one chat → Contact Info → “Verify fingerprints and enable P4”. Meet in person: each participant displays their HCVERIFY2 QR code and scans the other's QR code. Confirm the matching identity fingerprint, then separately approve P4 on both devices.
-
-<strong>3. Confirm the result.</strong> Exchange messages. “Waiting for confirmation” does not mean P4 is active; look for the active enhanced P4 status without errors. If keys do not match, stop and verify identities again.
-
-<strong>Important:</strong> do not send an HCVERIFY2 QR code or screenshot through chat — it contains material used to derive the shared secret. Once P4 is mandatory, automatic fallback to ordinary encryption is blocked. Accounts cannot be transferred to another phone: a replacement device requires a new account and fresh contact verification.</p>
-        </div>
-    </div>
-
     <div class="card">
         <div data-lang="ru">
             <h2>Как начать пользоваться</h2>
@@ -294,6 +272,29 @@ Tap the "Add Contact" button to open a window where you can paste the other pers
 Long-press on a chat in your contact list — you'll see the option to remove or rename that contact.</p>
             <p style="margin-top: 14px;"><strong>5. Deleting Your Account</strong>
 Go to your profile and tap "Delete Account." This action is irreversible — all chats, contacts, and data will be permanently deleted. To use the app again, you'll need to register anew and re-add your contacts.</p>
+        </div>
+    </div>
+
+    <div class="card" id="pq-p4-guide">
+        <div data-lang="ru">
+            <h2>Новая защита PQ v4 и P4 — как включить</h2>
+            <p><strong>1. Постквантовая защита (PQ v4).</strong> Обновите HomeChat у обоих участников. Откройте «Настройки» → «Постквантовая защита», включите переключатель и подтвердите действие. Совместимые личные сессии используют X25519 + ML-KEM-1024. После обмена сообщениями проверьте список контактов (список чатов): рядом с соответствующим контактом должен появиться оранжевый значок атома, если сессия действительно использует PQ v4. Включённый переключатель сам по себе не подтверждает переход сессии.
+
+<strong>2. Усиленная защита P4.</strong> Сначала взаимно добавьте друг друга в контакты по ID или контактному QR-коду. Откройте личный чат → информацию о контакте → «Сверить отпечатки и включить P4». При личной встрече оба участника показывают друг другу экран с HCVERIFY2 QR и сканируют QR собеседника. Подтвердите совпадение отпечатка и отдельно согласитесь на включение P4 на обоих устройствах.
+
+<strong>3. Проверьте результат.</strong> Обменяйтесь сообщениями. В списке контактов (чатов) рядом с собеседником должны отображаться синяя отметка подтверждённой личности и синий значок «P4», когда проверка завершена и P4 действительно активна. «Ожидаем подтверждения» не означает активную P4; ориентируйтесь на статус «Усиленная защита P4» без ошибки. При несовпадении ключей прекратите обмен и повторно проверьте личности.
+
+<strong>Важно:</strong> не отправляйте HCVERIFY2 QR или его скриншот через чат — он содержит материал для согласования секрета. После обязательного включения P4 автоматический откат к обычному шифрованию запрещён. Перенос аккаунта на другой телефон не предусмотрен: на новом устройстве создаётся новый аккаунт с новой проверкой контакта.</p>
+        </div>
+        <div data-lang="en">
+            <h2>New PQ v4 and P4 protection — setup</h2>
+            <p><strong>1. Post-quantum protection (PQ v4).</strong> Update HomeChat on both devices. Open Settings → Post-Quantum Protection, enable the switch, and confirm. Compatible one-to-one sessions use X25519 + ML-KEM-1024. After exchanging messages, check the contacts/chat list: an orange atom icon should appear next to that contact when the session actually uses PQ v4. Enabling the switch alone does not prove that the session has upgraded.
+
+<strong>2. Enhanced P4 protection.</strong> First, add each other as contacts using account IDs or contact QR codes. Open a one-to-one chat → Contact Info → “Verify fingerprints and enable P4”. Meet in person: each participant displays their HCVERIFY2 QR code and scans the other's QR code. Confirm the matching identity fingerprint, then separately approve P4 on both devices.
+
+<strong>3. Confirm the result.</strong> Exchange messages. In the contacts/chat list, a blue verified-identity badge and a blue “P4” badge should appear next to the contact once verification is complete and P4 is actually active. “Waiting for confirmation” does not mean P4 is active; look for the active enhanced P4 status without errors. If keys do not match, stop and verify identities again.
+
+<strong>Important:</strong> do not send an HCVERIFY2 QR code or screenshot through chat — it contains material used to derive the shared secret. Once P4 is mandatory, automatic fallback to ordinary encryption is blocked. Accounts cannot be transferred to another phone: a replacement device requires a new account and fresh contact verification.</p>
         </div>
     </div>
 
